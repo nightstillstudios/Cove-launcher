@@ -2,7 +2,7 @@
 
 **Night Still Studios**
 Effective date: July 26, 2026
-Last updated: August 2, 2026
+Last updated: December 28, 2026
 
 This policy replaces the previous version dated March 2026.
 
@@ -47,10 +47,11 @@ Nothing else is collected. The App has no analytics beyond the diagnostics descr
 
 The following features read information on your device to work, and that information **never leaves your device**:
 
-- **Your installed apps.** The App reads the list of installed apps (names, icons, package identifiers) to show your app drawer, home screen, and search. The names of your apps are never transmitted.
+- **Your installed apps.** The App reads the list of installed apps (names, icons, package identifiers, and install dates) to show your app drawer, home screen, and search. The names of your apps are never transmitted.
 - **App usage statistics.** If you grant Usage Access, the App reads Android's app-usage statistics to power usage-based features such as Suggested Apps. This is read from the system, processed locally, and never transmitted.
-- **Notifications and media playback.** If you grant Notification Access, the App reads your notifications to show notification indicators and media playback controls (Now Playing). Notification content is held only in memory while the App runs — it is never written to storage, never transmitted, and is discarded when access is revoked.
+- **Notifications and media playback.** If you grant Notification Access, the App reads your notifications to show notification indicators and media playback controls (Now Playing). For notification dots, it derives and retains only per-app counts — not notification titles, message text, conversations, or avatars. For media-session notifications, it also holds title and artist text transiently in memory only to verify that notification artwork belongs to the currently playing track. These strings are never persisted, logged, or transmitted; no notification or media data leaves your device, and the in-memory state is discarded when access is revoked.
 - **Calendar events.** If you grant calendar permission, the App reads today's and tomorrow's events to show an upcoming-event glance next to the clock. Events are read live from your calendar and are not stored or transmitted.
+- **Contacts.** If you enable Contacts in Search and grant permission, the App reads names, nicknames, lookup keys, and whether a personal contact has a phone number or email address so matching people can appear in launcher search. Contacts are read live on your device and are never transmitted. Cove does not store their names, nicknames, phone numbers, or email addresses. When you open a person from Search, Cove can keep coded records of that choice on your device, for what you typed and for shorter forms of it, so the same person can rank higher next time. These records hold numbers only. Each one stops counting 60 days after its last update and is deleted by the next time you open Search. If you turn Contacts off, all of them are deleted by the next time you open Search.
 - **Bluetooth connection status.** If you grant the Bluetooth permission, the App checks whether an audio device is currently connected so it can show a status indicator. It does not scan for devices and does not read device names or addresses.
 - **Search activity.** Your searches inside the App, and which results you open, are stored only on your device to improve future result ranking. They are never transmitted (and are excluded from diagnostics).
 - **Wallpaper processing.** Depth and visual wallpaper effects are computed on your device using Google ML Kit's on-device image processing. No images or processing results are transmitted.
@@ -59,7 +60,6 @@ The following features read information on your device to work, and that informa
 ## 5. Information we do not collect
 
 - **Device location.** The App does not request Android location permission or use a location API. Firebase derives an approximate country from the connection IP address on its servers for enabled error-reporting and product-improvement services.
-- **Contacts.** The App does not request or read your contacts.
 - **Camera and microphone.** Never requested, never used.
 - **Personal identity.** No name, email, phone number, or account of any kind.
 - **Cloud backups of your data.** The App explicitly opts out of Android's cloud backup and device-transfer systems, so your launcher data never leaves your device even through backups.
@@ -86,6 +86,7 @@ All connections use encrypted HTTPS; the App refuses unencrypted connections ent
 | Expand status bar | The "open notification panel / quick settings" gesture | Yes |
 | Private Space support (ACCESS_HIDDEN_PROFILES) | Show Android 15+ Private Space apps, as every default launcher does | Yes |
 | Request package uninstall | The "uninstall" shortcut in an app's long-press menu; Android shows its own confirmation | Yes |
+| Read contacts | On-device contact matches in launcher Search | No — optional, asked only when you enable Contacts in Search |
 | Read calendar | Upcoming-event glance next to the clock | No — optional, asked only when you enable the feature |
 | Bluetooth connect | Connected-audio-device indicator | No — optional |
 
@@ -97,7 +98,7 @@ Some features use Android's special access screens rather than normal permission
 
 - **Default launcher (Home role).** Makes Cove your home screen. You can switch back to any other launcher at any time.
 - **Usage Access.** Powers usage-based features such as Suggested Apps. Processed entirely on-device (Section 4).
-- **Notification Access.** Powers notification indicators and media controls. Processed entirely in memory (Section 4).
+- **Notification Access.** Powers notification indicators and media controls. Processed entirely on-device, with notification-derived data retained only as described in Section 4.
 - **Accessibility service.** Used solely to perform system actions you trigger with gestures — locking the screen and opening the notification panel or quick settings. The service is configured so that it **cannot read screen content**, and it processes no accessibility events. It is a button-press bridge, nothing more.
 
 ## 9. Data storage, retention, and deletion
