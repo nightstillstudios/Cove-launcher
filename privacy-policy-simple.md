@@ -1,6 +1,6 @@
 # Cove Launcher — Privacy, in Plain Words
 
-**Last updated: August 2, 2026**
+**Last updated: December 28, 2026**
 
 This is the friendly version of our [Privacy Policy](https://nightstillstudios.github.io/Cove-launcher/privacy-policy). If anything here ever disagrees with the full policy, the full policy wins — but they say the same thing.
 
@@ -28,6 +28,7 @@ Everything else the launcher does, happens entirely on your device:
 - **Which apps you use most** — if you allow Usage Access, it's used to suggest apps to you. Never sent anywhere.
 - **Your notifications and music** — if you allow Notification Access, the launcher shows notification dots and music controls. It only keeps this in memory while running; nothing is saved to storage or sent anywhere.
 - **Your calendar** — if you allow it, the clock shows your next event. Read live, never stored, never sent.
+- **Your contacts** — only if you turn on Contacts in Search and allow it. Cove reads names and nicknames on your phone to find people as you type. It never sends them anywhere and never stores their names, numbers, or emails. If you open someone from Search, it can remember that choice as coded numbers on your phone, so they can come up first next time.
 - **Your searches in the launcher** — remembered on your phone only, so better results come up first next time.
 - **Your setup** — hidden apps, folders, favorites, and settings all live on your phone.
 
@@ -36,13 +37,12 @@ Your launcher data is even excluded from Android's cloud backup — it genuinely
 ## What the app never touches
 
 - Your device location (Cove does not request location permission; enabled Firebase services derive an approximate country from the connection IP address)
-- Your contacts
 - Your camera or microphone
 - Your name, email, or any account info (there are no accounts!)
 
 ## About the permissions you'll see
 
-A launcher needs a few permissions just to be a home screen: seeing your installed apps, setting wallpapers, vibrating for haptics, and opening the notification panel when you swipe. A few optional ones (calendar, Bluetooth status, Usage Access, Notification Access) are only asked for when you turn on the feature that needs them — say no and everything else still works.
+A launcher needs a few permissions just to be a home screen: seeing your installed apps, setting wallpapers, vibrating for haptics, and opening the notification panel when you swipe. A few optional ones (contacts, calendar, Bluetooth status, Usage Access, Notification Access) are only asked for when you turn on the feature that needs them — say no and everything else still works.
 
 One that deserves a plain explanation: the **accessibility service**. Cove uses it for exactly one thing — performing actions you ask for with gestures, like locking the screen. It's set up so it *cannot* read what's on your screen. Android just requires the accessibility route for these actions.
 
